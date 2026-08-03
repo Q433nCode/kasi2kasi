@@ -1,67 +1,2430 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Kasi2KasiPay</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasi2Kasi Pay — South Africa's Transport Payment System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-body{font-family:Arial;padding:20px;background:#f4f4f4;}
-.box{background:#fff;padding:15px;border-radius:10px;max-width:400px;margin:auto;}
-button{padding:10px;width:100%;background:black;color:#fff;border:0;border-radius:8px;}
-select{width:100%;padding:10px;margin:8px 0;}
-.taxi-animation{width:100%;overflow:hidden;margin-bottom:20px;}
-.taxi{width:120px;animation:drive 5s linear infinite;}
-@keyframes drive{0%{transform:translateX(-150px);}100%{transform:translateX(100%);}}
-.logo-bounce{width:140px;display:block;margin:20px auto;animation:bounce 2s ease-in-out infinite;}
-@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
-
-/* Basic Layout */
-body { margin:0; font-family: Arial, sans-serif; background:#f4f4f4; }
-.site-header, .site-footer { background:#222; color:#fff; padding:10px 20px; text-align:center; }
-.site-header .nav a { color:#fff; margin: 0 10px; text-decoration:none; font-weight:bold; }
-.site-header .nav a:hover { text-decoration:underline; }
-
-/* Logo Bounce Animation */
-.logo-bounce { width:120px; display:inline-block; animation:bounce 2s ease-in-out infinite; }
-@keyframes bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-15px); } }
-
-/* Taxi Animation */
-.taxi-animation { width:100%; overflow:hidden; position:relative; height:80px; margin:15px 0; }
-.taxi-animation .taxi { width:80px; position:absolute; top:10px; animation:drive 6s linear infinite; }
-.taxi-animation .taxi:nth-child(2) { top:40px; width:100px; animation-delay:3s; }
-@keyframes drive {
-    0% { transform:translateX(-150px); }
-    100% { transform:translateX(100%); }
+:root {
+  --gold: #FFD600;
+  --gold-dark: #C8A900;
+  --gold-light: #FFF3CC;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #242424;
+  --dark4: #2E2E2E;
+  --gray: #888888;
+  --gray2: #AAAAAA;
+  --white: #FFFFFF;
+  --green: #00C853;
+  --red: #FF3B30;
+  --blue: #007AFF;
+  --orange: #FF9500;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
 }
 
-/* Footer Text */
-.site-footer p { margin:10px 0 0; font-size:14px; }
-</style>
+* { margin:0; padding:0; box-sizing:border-box; }
 
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── PAGES ─── */
+.page { display:none; min-height:100vh; }
+.page.active { display:flex; flex-direction:column; }
+
+/* ─── SPLASH / LANDING ─── */
+#page-splash {
+  background: var(--black);
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.splash-bg {
+  position: absolute; inset:0;
+  background: radial-gradient(ellipse 60% 50% at 50% 30%, #2a2000 0%, var(--black) 70%);
+}
+.splash-road {
+  position: absolute; bottom:0; left:0; right:0; height:120px;
+  background: #111;
+  overflow: hidden;
+}
+.road-line {
+  position: absolute; top:50%; left:-200px; right:-200px; height:4px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 60px, transparent 60px, transparent 120px);
+  animation: roadMove 1.5s linear infinite;
+}
+@keyframes roadMove { to { transform: translateX(120px); } }
+.taxi-car {
+  position: absolute; bottom:30px; font-size: 64px;
+  animation: taxiDrive 8s linear infinite;
+  filter: drop-shadow(0 0 20px rgba(255,214,0,0.4));
+}
+@keyframes taxiDrive {
+  0% { left: -100px; }
+  100% { left: calc(100% + 100px); }
+}
+.splash-content { position:relative; z-index:2; text-align:center; padding:40px 20px; }
+.splash-logo {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-shadow: 0 0 40px rgba(255,214,0,0.3);
+  line-height:1;
+}
+.splash-logo span { color: var(--white); }
+.splash-tagline {
+  font-size: 16px;
+  color: var(--gray2);
+  margin: 12px 0 48px;
+  letter-spacing: 1px;
+  font-weight: 300;
+}
+.splash-flags {
+  display: flex; justify-content:center; gap:8px; margin-bottom:40px; flex-wrap:wrap;
+}
+.flag-badge {
+  background: var(--dark3);
+  border: 1px solid var(--dark4);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--gray2);
+}
+.btn-gold {
+  display: inline-flex; align-items:center; gap:10px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  border-radius: 14px;
+  padding: 16px 36px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-gold:hover { background: #FFE033; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,214,0,0.3); }
+.btn-gold:active { transform: translateY(0); }
+.btn-ghost {
+  display: inline-flex; align-items:center; gap:8px;
+  background: transparent;
+  color: var(--gray2);
+  border: 1px solid var(--dark4);
+  border-radius: 14px;
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 12px;
+}
+.btn-ghost:hover { border-color: var(--gray); color: var(--white); }
+.splash-actions { display:flex; flex-direction:column; align-items:center; gap:4px; }
+
+/* ─── AUTH PAGE ─── */
+#page-auth {
+  background: var(--black);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+.auth-card {
+  background: var(--dark2);
+  border: 1px solid var(--dark4);
+  border-radius: 24px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+}
+.auth-logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.auth-subtitle { text-align:center; color: var(--gray); font-size:14px; margin-bottom:32px; }
+.tab-switcher {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--dark3);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 28px;
+}
+.tab-btn {
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--gray);
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.tab-btn.active { background: var(--dark); color: var(--white); }
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block;
+  font-size: 13px;
+  color: var(--gray2);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.form-input, .form-select {
+  width: 100%;
+  background: var(--dark3);
+  border: 1px solid var(--dark4);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--white);
+  font-size: 15px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+.form-input:focus, .form-select:focus { border-color: var(--gold); }
+.form-input::placeholder { color: var(--dark4); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.input-icon-wrap { position:relative; }
+.input-icon-wrap .form-input { padding-left: 44px; }
+.input-icon {
+  position:absolute; left:14px; top:50%; transform:translateY(-50%);
+  color: var(--gray); font-size:15px;
+}
+.role-select-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:8px;
+}
+.role-option {
+  border: 2px solid var(--dark4);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--dark3);
+}
+.role-option.selected { border-color: var(--gold); background: rgba(255,214,0,0.08); }
+.role-option .icon { font-size: 24px; margin-bottom:4px; }
+.role-option .label { font-size: 11px; color: var(--gray2); }
+.btn-submit {
+  width: 100%;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+.btn-submit:hover { background: #FFE033; }
+.auth-error {
+  background: rgba(255,59,48,0.1);
+  border: 1px solid rgba(255,59,48,0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #FF6B6B;
+  font-size: 14px;
+  margin-bottom: 16px;
+  display:none;
+}
+.auth-pin-notice {
+  background: rgba(255,214,0,0.08);
+  border: 1px solid rgba(255,214,0,0.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 14px;
+  text-align:center;
+}
+
+/* ─── MAIN APP SHELL ─── */
+#page-app {
+  background: var(--black);
+  flex-direction: column;
+}
+.app-header {
+  background: var(--dark2);
+  border-bottom: 1px solid var(--dark4);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky; top:0; z-index:100;
+}
+.app-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.app-logo span { color: var(--white); }
+.header-actions { display:flex; align-items:center; gap:16px; }
+.notif-btn {
+  background: none; border:none; color: var(--gray2);
+  font-size:18px; cursor:pointer; position:relative;
+}
+.notif-dot {
+  position:absolute; top:0; right:0; width:8px; height:8px;
+  background:var(--red); border-radius:50%;
+}
+.user-avatar {
+  width:34px; height:34px; border-radius:50%;
+  background: var(--gold);
+  color: var(--black);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:13px; cursor:pointer;
+}
+.app-content { flex:1; padding: 20px; max-width: 700px; margin:0 auto; width:100%; }
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+  background: var(--dark2);
+  border-top: 1px solid var(--dark4);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  position: sticky; bottom:0; z-index:100;
+}
+.nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding: 8px 4px;
+  cursor:pointer;
+  color: var(--gray);
+  font-size: 10px;
+  font-weight:500;
+  border:none; background:none;
+  transition: color 0.2s;
+}
+.nav-item.active { color: var(--gold); }
+.nav-item i { font-size: 20px; }
+
+/* ─── SECTION VIEWS ─── */
+.view { display:none; }
+.view.active { display:block; }
+
+/* ─── HOME VIEW ─── */
+.wallet-card {
+  background: linear-gradient(135deg, #1a1500 0%, #2d2500 50%, #1a1500 100%);
+  border: 1px solid rgba(255,214,0,0.25);
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.wallet-card::before {
+  content:'';
+  position:absolute; top:-40px; right:-40px;
+  width:150px; height:150px;
+  border-radius:50%;
+  background: rgba(255,214,0,0.06);
+}
+.wallet-card::after {
+  content:'';
+  position:absolute; bottom:-60px; left:20px;
+  width:120px; height:120px;
+  border-radius:50%;
+  background: rgba(255,214,0,0.04);
+}
+.wallet-label {
+  font-size: 12px;
+  color: rgba(255,214,0,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.wallet-balance {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.wallet-balance .currency { font-size:24px; margin-right:4px; }
+.wallet-meta { display:flex; gap:20px; }
+.wallet-meta-item { font-size:12px; color: var(--gray); }
+.wallet-meta-item span { color: var(--white); font-weight:600; }
+.wallet-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.wallet-action-btn {
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  background: var(--dark2);
+  border: 1px solid var(--dark4);
+  border-radius: 16px;
+  padding: 16px 8px;
+  cursor:pointer;
+  transition: all 0.2s;
+  color: var(--white);
+}
+.wallet-action-btn:hover { border-color: var(--gold); background: rgba(255,214,0,0.05); }
+.wallet-action-btn .action-icon {
+  width:44px; height:44px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+}
+.wallet-action-btn .action-label { font-size:12px; font-weight:500; }
+.action-send .action-icon { background: rgba(0,200,83,0.12); color: var(--green); }
+.action-add .action-icon { background: rgba(0,122,255,0.12); color: var(--blue); }
+.action-pay .action-icon { background: rgba(255,214,0,0.12); color: var(--gold); }
+.action-qr .action-icon { background: rgba(255,149,0,0.12); color: var(--orange); }
+
+/* Quick Stats */
+.stats-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:28px; }
+.stat-card {
+  background: var(--dark2);
+  border: 1px solid var(--dark4);
+  border-radius: 16px;
+  padding: 18px;
+}
+.stat-label { font-size:11px; color:var(--gray); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; }
+.stat-value { font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--white); }
+.stat-change { font-size:12px; color:var(--green); margin-top:4px; }
+
+/* Transactions */
+.section-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size:20px; font-weight:700;
+  color: var(--white);
+}
+.see-all { font-size:13px; color:var(--gold); cursor:pointer; background:none; border:none; }
+.tx-list { display:flex; flex-direction:column; gap:8px; }
+.tx-item {
+  background: var(--dark2);
+  border: 1px solid var(--dark4);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display:flex; align-items:center; gap:14px;
+}
+.tx-icon {
+  width:42px; height:42px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:17px; flex-shrink:0;
+}
+.tx-icon.sent { background:rgba(255,59,48,0.12); color:var(--red); }
+.tx-icon.received { background:rgba(0,200,83,0.12); color:var(--green); }
+.tx-icon.added { background:rgba(0,122,255,0.12); color:var(--blue); }
+.tx-info { flex:1; }
+.tx-name { font-size:14px; font-weight:600; color:var(--white); }
+.tx-desc { font-size:12px; color:var(--gray); margin-top:2px; }
+.tx-right { text-align:right; }
+.tx-amount { font-family:var(--font-display); font-size:17px; font-weight:700; }
+.tx-amount.debit { color:var(--red); }
+.tx-amount.credit { color:var(--green); }
+.tx-time { font-size:11px; color:var(--gray); margin-top:2px; }
+
+/* ─── SEND MONEY VIEW ─── */
+.send-container { padding: 4px 0; }
+.merchant-lookup {
+  background: var(--dark2);
+  border: 1px solid var(--dark4);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom:16px;
+}
+.merchant-lookup-header { font-size:13px; color:var(--gray); margin-bottom:12px; }
+.merchant-found {
+  background: rgba(0,200,83,0.08);
+  border: 1px solid rgba(0,200,83,0.25);
+  border-radius: 12px;
+  padding: 16px;
+  display:none;
+  align-items:center; gap:14px;
+}
+.merchant-found.show { display:flex; }
+.merchant-avatar-lg {
+  width:50px; height:50px; border-radius:50%;
+  background: var(--gold);
+  color: var(--black);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:18px;
+}
+.amount-keypad-display {
+  text-align:center;
+  padding: 32px 20px 16px;
+}
+.keypad-amount {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--white);
+}
+.keypad-amount .cur { font-size:28px; color: var(--gray); }
+.keypad {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:8px; padding:0 20px 20px;
+}
+.key-btn {
+  background: var(--dark2);
+  border: 1px solid var(--dark4);
+  border-radius: 14px;
+  padding: 18px;
+  font-size:22px;
+  font-weight:600;
+  cursor:pointer;
+  transition: all 0.15s;
+  color: var(--white);
+  font-family: var(--font-display);
+}
+.key-btn:hover { background: var(--dark3); }
+.key-btn:active { transform:scale(0.95); }
+.key-btn.delete { color: var(--gold); }
+.key-btn.zero { grid-column: 1/3; }
+
+/* ─── PIN MODAL ─── */
+.modal-overlay {
+  position:fixed; inset:0;
+  background: rgba(0,0,0,0.85);
+  display:none; align-items:flex-end; justify-content:center;
+  z-index:999;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.show { display:flex; }
+.modal-sheet {
+  background: var(--dark2);
+  border-radius: 24px 24px 0 0;
+  padding: 32px 28px calc(32px + env(safe-area-inset-bottom));
+  width:100%; max-width:480px;
+}
+.modal-handle {
+  width:40px; height:4px;
+  background: var(--dark4);
+  border-radius:4px;
+  margin: 0 auto 24px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size:22px; font-weight:700;
+  text-align:center; margin-bottom:8px;
+}
+.modal-subtitle { text-align:center; color:var(--gray); font-size:14px; margin-bottom:28px; }
+.pin-dots {
+  display:flex; justify-content:center; gap:16px; margin-bottom:28px;
+}
+.pin-dot {
+  width:16px; height:16px; border-radius:50%;
+  border: 2px solid var(--dark4);
+  transition: all 0.2s;
+}
+.pin-dot.filled { background: var(--gold); border-color: var(--gold); }
+.pin-keypad { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.pin-key {
+  background: var(--dark3);
+  border: 1px solid var(--dark4);
+  border-radius: 14px;
+  padding: 18px;
+  font-size:22px; font-weight:600;
+  cursor:pointer; color:var(--white);
+  text-align:center;
+  transition:all 0.15s;
+  font-family: var(--font-display);
+}
+.pin-key:active { transform:scale(0.92); background:var(--dark4); }
+.pin-key.del { color:var(--red); }
+.pin-key.confirm { color:var(--black); background: var(--gold); border-color:var(--gold); }
+.payment-summary-card {
+  background: var(--dark3);
+  border-radius:14px; padding:16px; margin-bottom:24px;
+}
+.psum-row { display:flex; justify-content:space-between; padding:6px 0; font-size:14px; }
+.psum-row .label { color:var(--gray); }
+.psum-row .val { font-weight:600; }
+.psum-total { border-top:1px solid var(--dark4); margin-top:8px; padding-top:12px; }
+.psum-total .label { color:var(--white); font-weight:600; }
+.psum-total .val { font-family:var(--font-display); font-size:20px; color:var(--gold); }
+
+/* ─── SUCCESS / FAIL ─── */
+.result-screen {
+  text-align:center; padding:40px 20px;
+  display:none;
+}
+.result-screen.show { display:block; }
+.result-icon-circle {
+  width:100px; height:100px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:42px;
+  margin: 0 auto 24px;
+}
+.result-icon-circle.success { background:rgba(0,200,83,0.15); color:var(--green); }
+.result-icon-circle.fail { background:rgba(255,59,48,0.12); color:var(--red); }
+.result-title { font-family:var(--font-display); font-size:32px; font-weight:700; margin-bottom:8px; }
+.result-subtitle { color:var(--gray); font-size:15px; margin-bottom:32px; }
+.result-ref {
+  background:var(--dark2); border:1px solid var(--dark4);
+  border-radius:12px; padding:14px; margin-bottom:32px; font-size:13px;
+}
+.result-ref .ref-label { color:var(--gray); margin-bottom:4px; }
+.result-ref .ref-num { font-family:var(--font-display); font-size:20px; color:var(--gold); }
+
+/* ─── ADD FUNDS VIEW ─── */
+.topup-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:24px; }
+.topup-card {
+  background: var(--dark2);
+  border: 2px solid var(--dark4);
+  border-radius: 16px;
+  padding: 20px;
+  cursor:pointer; text-align:center;
+  transition:all 0.2s;
+}
+.topup-card.selected { border-color:var(--gold); background:rgba(255,214,0,0.06); }
+.topup-card .icon { font-size:32px; margin-bottom:10px; }
+.topup-card .name { font-weight:600; font-size:15px; }
+.topup-card .desc { font-size:12px; color:var(--gray); margin-top:4px; }
+.amount-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+.chip {
+  background:var(--dark3); border:1px solid var(--dark4);
+  border-radius:20px; padding:8px 18px;
+  cursor:pointer; font-size:14px; font-weight:600;
+  transition:all 0.2s;
+}
+.chip.selected { background:rgba(255,214,0,0.1); border-color:var(--gold); color:var(--gold); }
+
+/* ─── MERCHANT VIEW ─── */
+.merchant-header-card {
+  background: linear-gradient(135deg, #0a1a00 0%, #132200 100%);
+  border: 1px solid rgba(0,200,83,0.2);
+  border-radius: 24px; padding:28px;
+  margin-bottom:20px; text-align:center;
+}
+.merchant-earnings {
+  font-family:var(--font-display); font-size:42px; font-weight:700; color:var(--green);
+}
+.qr-display {
+  background: var(--white);
+  border-radius:16px; padding:20px;
+  display:inline-block; margin:20px auto;
+}
+.qr-display canvas, .qr-display img { display:block; }
+.merchant-id-box {
+  background:var(--dark3); border-radius:10px; padding:12px 20px;
+  font-family:var(--font-display); font-size:24px; letter-spacing:4px; color:var(--gold);
+  text-align:center; margin-bottom:20px;
+}
+
+/* ─── ROUTES / TAXI VIEW ─── */
+.route-card {
+  background:var(--dark2); border:1px solid var(--dark4);
+  border-radius:16px; padding:18px; margin-bottom:12px;
+  cursor:pointer; transition:all 0.2s;
+}
+.route-card:hover { border-color:rgba(255,214,0,0.3); }
+.route-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.route-name { font-family:var(--font-display); font-size:18px; font-weight:700; }
+.route-badge {
+  background:rgba(255,214,0,0.1); border:1px solid rgba(255,214,0,0.3);
+  border-radius:20px; padding:4px 12px;
+  font-size:13px; color:var(--gold); font-weight:700;
+}
+.route-meta { display:flex; gap:20px; font-size:13px; color:var(--gray); }
+.route-meta span { display:flex; align-items:center; gap:6px; }
+.route-map-preview {
+  background:var(--dark3); border-radius:10px; height:80px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; color:var(--gray); margin-top:12px;
+  overflow:hidden; position:relative;
+}
+.route-dots {
+  display:flex; align-items:center; gap:0;
+  width:80%;
+}
+.route-dot {
+  width:10px; height:10px; border-radius:50%;
+  background:var(--gold); flex-shrink:0;
+}
+.route-line {
+  flex:1; height:2px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 6px, transparent 6px, transparent 12px);
+}
+.route-dot.end { background:var(--green); }
+
+/* ─── LANGUAGE SWITCHER ─── */
+.lang-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px; }
+.lang-btn {
+  background:var(--dark2); border:1px solid var(--dark4);
+  border-radius:12px; padding:12px 8px;
+  text-align:center; cursor:pointer; transition:all 0.2s;
+  font-size:13px;
+}
+.lang-btn.active { border-color:var(--gold); color:var(--gold); }
+
+/* ─── SETTINGS VIEW ─── */
+.settings-section { margin-bottom:28px; }
+.settings-section-title {
+  font-size:11px; color:var(--gray); letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:12px; padding:0 4px;
+}
+.settings-row {
+  background:var(--dark2); border:1px solid var(--dark4);
+  border-radius:14px; padding:16px 18px;
+  display:flex; align-items:center; gap:14px;
+  cursor:pointer; margin-bottom:8px; transition:all 0.2s;
+}
+.settings-row:hover { border-color:var(--dark3); }
+.settings-row .row-icon { font-size:20px; color:var(--gold); width:28px; text-align:center; }
+.settings-row .row-info { flex:1; }
+.settings-row .row-title { font-size:15px; font-weight:600; }
+.settings-row .row-sub { font-size:12px; color:var(--gray); margin-top:2px; }
+.settings-row .row-arrow { color:var(--gray); }
+.toggle-switch {
+  width:44px; height:26px; border-radius:13px;
+  background:var(--dark4); position:relative; cursor:pointer;
+  transition:background 0.2s; flex-shrink:0;
+}
+.toggle-switch.on { background:var(--gold); }
+.toggle-switch::after {
+  content:''; position:absolute;
+  width:20px; height:20px; border-radius:50%;
+  background:white; top:3px; left:3px;
+  transition:transform 0.2s;
+}
+.toggle-switch.on::after { transform:translateX(18px); }
+
+/* ─── FRAUD ALERT ─── */
+.fraud-alert {
+  background: rgba(255,59,48,0.1);
+  border: 1px solid rgba(255,59,48,0.3);
+  border-radius:14px; padding:16px 18px;
+  margin-bottom:16px; display:none;
+}
+.fraud-alert.show { display:flex; gap:12px; align-items:center; }
+.fraud-alert .fa-triangle-exclamation { color:var(--red); font-size:20px; }
+.fraud-alert-text .title { font-weight:700; color:#ff6b6b; font-size:14px; }
+.fraud-alert-text .desc { font-size:12px; color:var(--gray2); margin-top:2px; }
+
+/* ─── OFFLINE BANNER ─── */
+.offline-banner {
+  background: rgba(255,149,0,0.1);
+  border-bottom: 1px solid rgba(255,149,0,0.3);
+  padding:8px 20px;
+  font-size:13px; color:var(--orange);
+  display:none; align-items:center; gap:8px;
+}
+.offline-banner.show { display:flex; }
+
+/* ─── TAXI DRIVER VIEW ─── */
+.driver-scanner {
+  background:var(--dark2); border:1px solid var(--dark4);
+  border-radius:20px; padding:24px; text-align:center; margin-bottom:20px;
+}
+.scan-area {
+  width:200px; height:200px; border-radius:16px;
+  border:2px solid var(--gold); margin:0 auto 16px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  background:var(--dark3);
+}
+.scan-line {
+  position:absolute; width:100%; height:2px;
+  background:var(--gold); opacity:0.7;
+  animation:scanAnim 2s ease-in-out infinite;
+}
+@keyframes scanAnim { 0%,100%{top:0;} 50%{top:calc(100% - 2px);} }
+.scan-corners::before, .scan-corners::after {
+  content:''; position:absolute;
+  width:20px; height:20px;
+  border-color:var(--gold); border-style:solid;
+}
+.scan-corners::before { top:0; left:0; border-width:3px 0 0 3px; }
+.scan-corners::after { bottom:0; right:0; border-width:0 3px 3px 0; }
+
+/* ─── UTILS ─── */
+.gold-text { color:var(--gold); }
+.green-text { color:var(--green); }
+.red-text { color:var(--red); }
+.muted { color:var(--gray); }
+.text-center { text-align:center; }
+.mt-8 { margin-top:8px; }
+.mt-16 { margin-top:16px; }
+.mt-24 { margin-top:24px; }
+.mb-16 { margin-bottom:16px; }
+.hidden { display:none !important; }
+.badge {
+  display:inline-flex; align-items:center;
+  padding:3px 10px; border-radius:20px;
+  font-size:11px; font-weight:700; letter-spacing:0.5px;
+}
+.badge-success { background:rgba(0,200,83,0.12); color:var(--green); }
+.badge-danger { background:rgba(255,59,48,0.12); color:var(--red); }
+.badge-warning { background:rgba(255,214,0,0.1); color:var(--gold); }
+.badge-info { background:rgba(0,122,255,0.12); color:var(--blue); }
+.empty-state {
+  text-align:center; padding:48px 20px;
+  color:var(--gray);
+}
+.empty-state i { font-size:48px; margin-bottom:16px; color:var(--dark4); }
+.empty-state p { font-size:15px; }
+
+/* ─── FUEL GAUGE (Wallet indicator) ─── */
+.balance-bar { margin-top:12px; }
+.balance-bar-track {
+  height:4px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden;
+}
+.balance-bar-fill {
+  height:100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  border-radius:4px; transition:width 0.5s;
+}
+
+/* Taxi animation in footer */
+.footer-road {
+  position:relative; height:36px; overflow:hidden;
+  background:var(--dark3); border-radius:8px; margin-top:20px;
+}
+.footer-road::before {
+  content:''; position:absolute; top:50%; left:0; right:0; height:2px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 20px,transparent 20px,transparent 40px);
+  animation:roadMove 1.2s linear infinite;
+}
+.footer-taxi {
+  position:absolute; top:4px; font-size:22px;
+  animation:taxiDrive 5s linear infinite;
+}
+
+/* Loader */
+.spinner {
+  width:32px; height:32px; border-radius:50%;
+  border:3px solid var(--dark4); border-top-color:var(--gold);
+  animation:spin 0.8s linear infinite;
+  margin:0 auto 16px;
+}
+@keyframes spin { to{transform:rotate(360deg);} }
+
+/* Transitions */
+.fade-in { animation:fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:none;} }
+
+/* Responsive */
+@media(max-width:480px) {
+  .wallet-balance { font-size:38px; }
+  .wallet-actions { grid-template-columns:repeat(4,1fr); }
+  .form-row { grid-template-columns:1fr; }
+  .auth-card { padding:28px 20px; }
+}
+</style>
 </head>
 <body>
 
-
-<?php include 'header1.php'?>
-<div class='box'>
-<h2>Kasi2KasiPay</h2>
-<form method='POST' action='pay.php'>
-<label>Start</label>
-<select name='start'>
-<?php foreach($routes as $r) echo "<option>".$r['start']."</option>"; ?>
-</select>
-
-<label>Destination</label>
-<select name='end'>
-<?php foreach($routes as $r) echo "<option>".$r['end']."</option>"; ?>
-</select>
-
-<button>Check Fare</button>
-</form>
+<!-- ═══════════════════════════════════════════════
+     SPLASH PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-splash" class="page active">
+  <div class="splash-bg"></div>
+  <div class="splash-road">
+    <div class="road-line"></div>
+    <div class="taxi-car">🚕</div>
+  </div>
+  <div class="splash-content fade-in">
+    <div class="splash-logo">Kasi2Kasi<span>Pay</span></div>
+    <p class="splash-tagline">South Africa's Transport Payment System</p>
+    <div class="splash-flags">
+      <span class="flag-badge">🇿🇦 Kasi Vibes</span>
+      <span class="flag-badge">🚕 Taxi Payments</span>
+      <span class="flag-badge">🏪 Spaza Shops</span>
+      <span class="flag-badge">💳 Digital Wallet</span>
+    </div>
+    <div class="splash-actions">
+      <button class="btn-gold" onclick="showPage('auth'); showAuthTab('register')">
+        <i class="fa-solid fa-rocket"></i> Get Started
+      </button>
+      <button class="btn-ghost" onclick="showPage('auth'); showAuthTab('login')">
+        <i class="fa-solid fa-right-to-bracket"></i> Already have an account
+      </button>
+    </div>
+  </div>
 </div>
-<br> <br>
-<?php include 'footer.php'?>
 
+<!-- ═══════════════════════════════════════════════
+     AUTH PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-auth" class="page">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div class="auth-card fade-in">
+      <div class="auth-logo">K2K<span style="color:#fff">Pay</span></div>
+      <div class="auth-subtitle">South Africa's Kasi Payment Platform</div>
 
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tab-login" onclick="showAuthTab('login')">Login</button>
+        <button class="tab-btn" id="tab-register" onclick="showAuthTab('register')">Register</button>
+      </div>
+
+      <div id="auth-error" class="auth-error"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="email" class="form-input" id="login-email" placeholder="your@email.com" style="padding-left:44px">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" class="form-input" id="login-password" placeholder="••••••••" style="padding-left:44px">
+          </div>
+        </div>
+        <button class="btn-submit" onclick="handleLogin()">Login <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="auth-pin-notice">🔐 You'll confirm payments with your 4-digit PIN</div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="form-register" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="Sipho Dlamini">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" id="reg-phone" placeholder="082 000 0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="reg-email" placeholder="your@email.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">SA ID Number</label>
+            <input type="text" class="form-input" id="reg-id" placeholder="9001015800083" maxlength="13">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="reg-password" placeholder="Min 8 chars">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">4-Digit Payment PIN</label>
+          <input type="password" class="form-input" id="reg-pin" placeholder="e.g. 1234" maxlength="4" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label class="form-label">I am a...</label>
+          <div class="role-select-grid" id="role-grid">
+            <div class="role-option selected" data-role="customer" onclick="selectRole('customer')">
+              <div class="icon">👤</div>
+              <div class="label">Customer</div>
+            </div>
+            <div class="role-option" data-role="merchant" onclick="selectRole('merchant')">
+              <div class="icon">🏪</div>
+              <div class="label">Merchant</div>
+            </div>
+            <div class="role-option" data-role="driver" onclick="selectRole('driver')">
+              <div class="icon">🚕</div>
+              <div class="label">Driver</div>
+            </div>
+          </div>
+        </div>
+        <div id="merchant-biz" style="display:none">
+          <div class="form-group">
+            <label class="form-label">Business Name</label>
+            <input type="text" class="form-input" id="reg-biz" placeholder="Mama's Spaza Shop">
+          </div>
+        </div>
+        <button class="btn-submit" onclick="handleRegister()">Create Account <i class="fa-solid fa-check"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════════ -->
+<div id="page-app" class="page">
+  <!-- Offline Banner -->
+  <div class="offline-banner" id="offline-banner">
+    <i class="fa-solid fa-wifi-slash"></i>
+    <span>You're offline. Transactions will sync when connected.</span>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="app-logo" id="app-logo-text">K2K<span>Pay</span></div>
+    <div class="header-actions">
+      <button class="notif-btn" onclick="showNotifications()">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-dot" id="notif-dot"></span>
+      </button>
+      <div class="user-avatar" id="user-avatar" onclick="showView('settings')">SP</div>
+    </div>
+  </header>
+
+  <!-- App Content -->
+  <div class="app-content">
+
+    <!-- ── HOME VIEW ── -->
+    <div class="view active" id="view-home">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+          <div style="font-size:13px;color:var(--gray);">Good day,</div>
+          <div style="font-family:var(--font-display);font-size:22px;font-weight:700;" id="home-greeting">Sipho 👋</div>
+        </div>
+        <div class="badge badge-success" id="online-badge"><i class="fa-solid fa-circle" style="font-size:8px;"></i> Online</div>
+      </div>
+
+      <!-- Wallet Card -->
+      <div class="wallet-card">
+        <div class="wallet-label">WALLET BALANCE</div>
+        <div class="wallet-balance">
+          <span class="currency">R</span><span id="balance-display">0.00</span>
+        </div>
+        <div class="balance-bar">
+          <div class="balance-bar-track">
+            <div class="balance-bar-fill" id="balance-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="wallet-meta" style="margin-top:16px;">
+          <div class="wallet-meta-item">Today <span id="today-spent">R0</span></div>
+          <div class="wallet-meta-item">This Month <span id="month-total">R0</span></div>
+          <div class="wallet-meta-item">Txns <span id="total-txns">0</span></div>
+        </div>
+      </div>
+
+      <!-- Fraud Alert -->
+      <div class="fraud-alert" id="fraud-alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div class="fraud-alert-text">
+          <div class="title">Unusual Activity Detected</div>
+          <div class="desc" id="fraud-msg">Large transaction flagged for review.</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="wallet-actions">
+        <button class="wallet-action-btn action-send" onclick="showView('send')">
+          <div class="action-icon"><i class="fa-solid fa-paper-plane"></i></div>
+          <div class="action-label">Send</div>
+        </button>
+        <button class="wallet-action-btn action-add" onclick="showView('topup')">
+          <div class="action-icon"><i class="fa-solid fa-plus"></i></div>
+          <div class="action-label">Add Funds</div>
+        </button>
+        <button class="wallet-action-btn action-pay" onclick="showView('routes')">
+          <div class="action-icon"><i class="fa-solid fa-taxi"></i></div>
+          <div class="action-label">Taxi Pay</div>
+        </button>
+        <button class="wallet-action-btn action-qr" onclick="showView('merchant')">
+          <div class="action-icon"><i class="fa-solid fa-qrcode"></i></div>
+          <div class="action-label">My QR</div>
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Sent Today</div>
+          <div class="stat-value" id="stat-sent">R0</div>
+          <div class="stat-change"><i class="fa-solid fa-arrow-up"></i> 0 transactions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Received</div>
+          <div class="stat-value" id="stat-received">R0</div>
+          <div class="stat-change green-text"><i class="fa-solid fa-arrow-down"></i> This month</div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="section-header">
+        <div class="section-title">Recent Transactions</div>
+        <button class="see-all" onclick="showView('history')">See All →</button>
+      </div>
+      <div class="tx-list" id="tx-list-home">
+        <div class="empty-state" id="tx-empty">
+          <i class="fa-solid fa-receipt"></i>
+          <p>No transactions yet</p>
+        </div>
+      </div>
+
+      <div class="footer-road">
+        <span class="footer-taxi">🚕</span>
+      </div>
+    </div>
+
+    <!-- ── SEND MONEY VIEW ── -->
+    <div class="view" id="view-send">
+      <div class="section-header">
+        <div class="section-title">Send Money</div>
+        <button class="see-all" onclick="showView('home')">← Back</button>
+      </div>
+
+      <div id="send-form-step">
+        <div class="merchant-lookup">
+          <div class="merchant-lookup-header">Enter Merchant / Payment ID</div>
+          <div style="display:flex;gap:10px;">
+            <input type="text" class="form-input" id="merchant-id-input" placeholder="e.g. K2K-12345 or phone" style="flex:1">
+            <button class="btn-gold" style="padding:0 18px;font-size:15px;border-radius:12px;" onclick="lookupMerchant()">
+              <i class="fa-solid fa-search"></i>
+            </button>
+          </div>
+          <div class="merchant-found" id="merchant-found-card">
+            <div class="merchant-avatar-lg" id="merchant-avatar">SP</div>
+            <div>
+              <div style="font-weight:700;font-size:16px;" id="merchant-name-display">Sipho's Shop</div>
+              <div style="font-size:13px;color:var(--gray);" id="merchant-type-display">Merchant</div>
+            </div>
+            <div class="badge badge-success" style="margin-left:auto;">Verified ✓</div>
+          </div>
+        </div>
+
+        <div class="amount-keypad-display">
+          <div style="font-size:13px;color:var(--gray);margin-bottom:8px;">Amount to Send</div>
+          <div class="keypad-amount"><span class="cur">R </span><span id="keypad-amount-display">0</span></div>
+        </div>
+
+        <div class="keypad" id="keypad-grid">
+          <button class="key-btn" onclick="keyPress('1')">1</button>
+          <button class="key-btn" onclick="keyPress('2')">2</button>
+          <button class="key-btn" onclick="keyPress('3')">3</button>
+          <button class="key-btn" onclick="keyPress('4')">4</button>
+          <button class="key-btn" onclick="keyPress('5')">5</button>
+          <button class="key-btn" onclick="keyPress('6')">6</button>
+          <button class="key-btn" onclick="keyPress('7')">7</button>
+          <button class="key-btn" onclick="keyPress('8')">8</button>
+          <button class="key-btn" onclick="keyPress('9')">9</button>
+          <button class="key-btn zero" onclick="keyPress('00')">00</button>
+          <button class="key-btn" onclick="keyPress('0')">0</button>
+          <button class="key-btn delete" onclick="keyDelete()"><i class="fa-solid fa-delete-left"></i></button>
+        </div>
+
+        <div style="padding:0 20px 20px;">
+          <input type="text" class="form-input" id="send-note" placeholder="Add a note (optional)" style="margin-bottom:12px;">
+          <button class="btn-submit" onclick="initiateSend()">
+            <i class="fa-solid fa-paper-plane"></i> Send Money
+          </button>
+        </div>
+      </div>
+
+      <!-- Result screens -->
+      <div class="result-screen" id="send-success">
+        <div class="result-icon-circle success"><i class="fa-solid fa-check"></i></div>
+        <div class="result-title green-text">Payment Successful!</div>
+        <div class="result-subtitle" id="success-subtitle">Your payment was processed successfully.</div>
+        <div class="result-ref">
+          <div class="ref-label">Reference Number</div>
+          <div class="ref-num" id="success-ref">K2K-00000</div>
+        </div>
+        <button class="btn-gold" onclick="resetSend()"><i class="fa-solid fa-arrow-left"></i> New Payment</button>
+      </div>
+
+      <div class="result-screen" id="send-fail">
+        <div class="result-icon-circle fail"><i class="fa-solid fa-xmark"></i></div>
+        <div class="result-title red-text">Payment Failed</div>
+        <div class="result-subtitle" id="fail-reason">Insufficient balance.</div>
+        <button class="btn-ghost" onclick="resetSend()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- ── ADD FUNDS VIEW ── -->
+    <div class="view" id="view-topup">
+      <div class="section-header">
+        <div class="section-title">Add Funds</div>
+        <button class="see-all" onclick="showView('home')">← Back</button>
+      </div>
+
+      <div style="font-size:13px;color:var(--gray);margin-bottom:16px;">Select payment method</div>
+      <div class="topup-options">
+        <div class="topup-card selected" id="topup-payfast" onclick="selectTopup('payfast')">
+          <div class="icon">🏦</div>
+          <div class="name">PayFast</div>
+          <div class="desc">Bank / Card / EFT</div>
+        </div>
+        <div class="topup-card" id="topup-ozow" onclick="selectTopup('ozow')">
+          <div class="icon">📱</div>
+          <div class="name">Ozow</div>
+          <div class="desc">Instant EFT</div>
+        </div>
+        <div class="topup-card" id="topup-ott" onclick="selectTopup('ott')">
+          <div class="icon">🎫</div>
+          <div class="name">OTT Voucher</div>
+          <div class="desc">Scratch & Pay</div>
+        </div>
+        <div class="topup-card" id="topup-flutter" onclick="selectTopup('flutter')">
+          <div class="icon">🌍</div>
+          <div class="name">Flutterwave</div>
+          <div class="desc">Card / Mobile</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;color:var(--gray);margin-bottom:10px;">Quick Amounts</div>
+      <div class="amount-chips" id="amount-chips">
+        <span class="chip selected" onclick="selectChip(this,'50')">R50</span>
+        <span class="chip" onclick="selectChip(this,'100')">R100</span>
+        <span class="chip" onclick="selectChip(this,'200')">R200</span>
+        <span class="chip" onclick="selectChip(this,'500')">R500</span>
+        <span class="chip" onclick="selectChip(this,'1000')">R1000</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Or enter amount</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon" style="font-weight:700;">R</span>
+          <input type="number" class="form-input" id="topup-amount" value="50" min="10" max="50000" style="padding-left:44px">
+        </div>
+      </div>
+
+      <div id="ott-section" style="display:none;margin-bottom:16px;">
+        <div class="form-group">
+          <label class="form-label">OTT Voucher Code</label>
+          <input type="text" class="form-input" id="ott-code" placeholder="16-digit voucher number">
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="processTopup()">
+        <i class="fa-solid fa-plus-circle"></i> Add Funds Now
+      </button>
+
+      <div class="result-screen mt-24" id="topup-success">
+        <div class="result-icon-circle success"><i class="fa-solid fa-check"></i></div>
+        <div class="result-title green-text">Funds Added!</div>
+        <div class="result-subtitle" id="topup-success-msg">R50 added to your wallet.</div>
+        <div class="result-ref">
+          <div class="ref-label">New Balance</div>
+          <div class="ref-num" id="topup-new-balance">R0.00</div>
+        </div>
+        <button class="btn-gold" onclick="closeTopupSuccess()">Back to Wallet</button>
+      </div>
+    </div>
+
+    <!-- ── TAXI ROUTES VIEW ── -->
+    <div class="view" id="view-routes">
+      <div class="section-header">
+        <div class="section-title">🚕 Taxi Routes</div>
+        <button class="see-all" onclick="showView('home')">← Back</button>
+      </div>
+      <div style="font-size:13px;color:var(--gray);margin-bottom:20px;">Select your route to pay for your ride</div>
+
+      <div id="routes-list"></div>
+
+      <!-- Route Payment Modal -->
+      <div id="route-pay-section" style="display:none;">
+        <div class="section-header">
+          <div class="section-title" id="selected-route-title">QwaQwa → Bethlehem</div>
+          <button class="see-all" onclick="document.getElementById('route-pay-section').style.display='none';document.getElementById('routes-list').style.display='block'">← Routes</button>
+        </div>
+        <div class="route-card" style="cursor:default;border-color:rgba(255,214,0,0.3);">
+          <div class="route-meta">
+            <span><i class="fa-solid fa-route" style="color:var(--gold)"></i> <span id="rpay-route"></span></span>
+            <span><i class="fa-solid fa-money-bill" style="color:var(--green)"></i> Fare: <strong id="rpay-fare" style="color:var(--gold)"></strong></span>
+          </div>
+        </div>
+        <div class="form-group mt-16">
+          <label class="form-label">Number of Passengers</label>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <button class="key-btn" style="width:48px;height:48px;padding:0;border-radius:50%;font-size:20px;" onclick="changePass(-1)">−</button>
+            <span style="font-family:var(--font-display);font-size:32px;font-weight:700;flex:1;text-align:center;" id="pass-count">1</span>
+            <button class="key-btn" style="width:48px;height:48px;padding:0;border-radius:50%;font-size:20px;" onclick="changePass(1)">+</button>
+          </div>
+        </div>
+        <div class="payment-summary-card">
+          <div class="psum-row"><span class="label">Route</span><span class="val" id="psum-route">–</span></div>
+          <div class="psum-row"><span class="label">Passengers</span><span class="val" id="psum-pass">1</span></div>
+          <div class="psum-row"><span class="label">Fare per person</span><span class="val" id="psum-unit">R0</span></div>
+          <div class="psum-row psum-total"><span class="label">Total</span><span class="val" id="psum-total">R0</span></div>
+        </div>
+        <button class="btn-submit" onclick="payTaxiRoute()">
+          <i class="fa-solid fa-taxi"></i> Pay for Ride & Get QR Code
+        </button>
+
+        <!-- QR Code result -->
+        <div id="taxi-qr-result" style="display:none;text-align:center;margin-top:24px;">
+          <div class="result-icon-circle success" style="margin-bottom:16px;"><i class="fa-solid fa-check"></i></div>
+          <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--green);margin-bottom:4px;">Ride Paid!</div>
+          <div style="color:var(--gray);font-size:14px;margin-bottom:20px;">Show this QR code to your driver</div>
+          <div class="qr-display" id="route-qr-container"></div>
+          <div style="margin-top:12px;font-size:12px;color:var(--gray);">Reference: <strong id="route-ref" style="color:var(--gold);font-family:var(--font-display);letter-spacing:2px;"></strong></div>
+          <button class="btn-ghost" onclick="resetRoutes()" style="margin-top:20px;">← Back to Routes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MERCHANT VIEW ── -->
+    <div class="view" id="view-merchant">
+      <div class="section-header">
+        <div class="section-title">Merchant Dashboard</div>
+        <button class="see-all" onclick="showView('home')">← Back</button>
+      </div>
+
+      <div class="merchant-header-card">
+        <div style="font-size:13px;color:rgba(0,200,83,0.7);letter-spacing:2px;margin-bottom:8px;">TOTAL EARNINGS</div>
+        <div class="merchant-earnings">R<span id="merchant-earnings">0.00</span></div>
+        <div style="font-size:13px;color:var(--gray);margin-top:8px;">This month · <span id="merchant-txn-count">0</span> transactions</div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:13px;color:var(--gray);margin-bottom:12px;">Your Payment QR Code</div>
+        <div class="qr-display" id="merchant-qr"></div>
+        <div style="margin-top:12px;font-size:13px;color:var(--gray);">Payment ID</div>
+        <div class="merchant-id-box" id="merchant-pay-id">K2K-00000</div>
+        <button class="btn-ghost" onclick="copyMerchantId()"><i class="fa-solid fa-copy"></i> Copy ID</button>
+      </div>
+
+      <div class="section-header mt-16">
+        <div class="section-title">Payment Log</div>
+      </div>
+      <div class="tx-list" id="merchant-payments-list">
+        <div class="empty-state"><i class="fa-solid fa-store"></i><p>No payments received yet</p></div>
+      </div>
+    </div>
+
+    <!-- ── DRIVER VIEW ── -->
+    <div class="view" id="view-driver">
+      <div class="section-header">
+        <div class="section-title">🚕 Driver Panel</div>
+      </div>
+
+      <div class="driver-scanner">
+        <div style="font-size:14px;color:var(--gray);margin-bottom:16px;">Scan passenger QR code to verify payment</div>
+        <div class="scan-area">
+          <div class="scan-corners"></div>
+          <div class="scan-line"></div>
+          <i class="fa-solid fa-qrcode" style="font-size:60px;color:rgba(255,214,0,0.2);"></i>
+        </div>
+        <button class="btn-gold" onclick="openDriverScan()"><i class="fa-solid fa-camera"></i> Start Scanning</button>
+      </div>
+
+      <div style="font-size:14px;color:var(--gray);margin-bottom:12px;">Or enter reference manually</div>
+      <div style="display:flex;gap:10px;margin-bottom:24px;">
+        <input type="text" class="form-input" id="driver-ref-input" placeholder="K2K-XXXXX" style="flex:1;font-family:var(--font-display);letter-spacing:2px;">
+        <button class="btn-gold" style="padding:0 18px;border-radius:12px;font-size:15px;" onclick="verifyPayment()">
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </div>
+
+      <div id="driver-result" style="display:none;margin-bottom:20px;"></div>
+
+      <div class="section-header">
+        <div class="section-title">Today's Trips</div>
+      </div>
+      <div class="tx-list" id="driver-trips-list">
+        <div class="empty-state"><i class="fa-solid fa-taxi"></i><p>No trips verified yet today</p></div>
+      </div>
+    </div>
+
+    <!-- ── HISTORY VIEW ── -->
+    <div class="view" id="view-history">
+      <div class="section-header">
+        <div class="section-title">Transaction History</div>
+        <button class="see-all" onclick="showView('home')">← Back</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+        <button class="chip selected" onclick="filterHistory('all',this)">All</button>
+        <button class="chip" onclick="filterHistory('sent',this)">Sent</button>
+        <button class="chip" onclick="filterHistory('received',this)">Received</button>
+        <button class="chip" onclick="filterHistory('added',this)">Added</button>
+      </div>
+      <div class="tx-list" id="tx-list-full">
+        <div class="empty-state"><i class="fa-solid fa-receipt"></i><p>No transactions yet</p></div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS VIEW ── -->
+    <div class="view" id="view-settings">
+      <!-- Profile -->
+      <div style="text-align:center;padding:20px 0 28px;">
+        <div class="user-avatar" style="width:72px;height:72px;font-size:26px;margin:0 auto 12px;" id="settings-avatar">SP</div>
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;" id="settings-name">Sipho Dlamini</div>
+        <div style="font-size:14px;color:var(--gray);" id="settings-email">sipho@email.com</div>
+        <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;">
+          <span class="badge badge-success" id="settings-role-badge">Customer</span>
+          <span class="badge badge-info">Verified</span>
+        </div>
+      </div>
+
+      <!-- Language -->
+      <div class="settings-section">
+        <div class="settings-section-title">Language / Ulimi</div>
+        <div class="lang-grid">
+          <div class="lang-btn active" onclick="setLang('en')">🇬🇧 English</div>
+          <div class="lang-btn" onclick="setLang('zu')">🇿🇦 isiZulu</div>
+          <div class="lang-btn" onclick="setLang('xh')">🇿🇦 isiXhosa</div>
+          <div class="lang-btn" onclick="setLang('af')">🇿🇦 Afrikaans</div>
+          <div class="lang-btn" onclick="setLang('st')">🇿🇦 Sesotho</div>
+          <div class="lang-btn" onclick="setLang('tn')">🇿🇦 Setswana</div>
+          <div class="lang-btn" onclick="setLang('ts')">🇿🇦 Xitsonga</div>
+          <div class="lang-btn" onclick="setLang('ve')">🇿🇦 Tshivenda</div>
+          <div class="lang-btn" onclick="setLang('nr')">🇿🇦 isiNdebele</div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Account</div>
+        <div class="settings-row" onclick="showChangePin()">
+          <div class="row-icon"><i class="fa-solid fa-lock"></i></div>
+          <div class="row-info">
+            <div class="row-title">Change PIN</div>
+            <div class="row-sub">Update your 4-digit payment PIN</div>
+          </div>
+          <i class="fa-solid fa-chevron-right row-arrow"></i>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon"><i class="fa-solid fa-bell"></i></div>
+          <div class="row-info">
+            <div class="row-title">Notifications</div>
+            <div class="row-sub">SMS and push alerts</div>
+          </div>
+          <div class="toggle-switch on" id="notif-toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon"><i class="fa-solid fa-fingerprint"></i></div>
+          <div class="row-info">
+            <div class="row-title">Biometric Login</div>
+            <div class="row-sub">Use fingerprint to login</div>
+          </div>
+          <div class="toggle-switch" id="biometric-toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Security</div>
+        <div class="settings-row">
+          <div class="row-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="row-info">
+            <div class="row-title">Fraud Alerts</div>
+            <div class="row-sub">AI-powered unusual activity detection</div>
+          </div>
+          <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="settings-row">
+          <div class="row-icon"><i class="fa-solid fa-wallet"></i></div>
+          <div class="row-info">
+            <div class="row-title">Daily Limit</div>
+            <div class="row-sub">R5,000 / day</div>
+          </div>
+          <i class="fa-solid fa-chevron-right row-arrow"></i>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">About</div>
+        <div class="settings-row" style="cursor:default;">
+          <div class="row-icon"><i class="fa-solid fa-info-circle"></i></div>
+          <div class="row-info">
+            <div class="row-title">Version</div>
+            <div class="row-sub">Kasi2KasiPay v2.0.1 · South Africa</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-submit" style="background:transparent;border:1px solid rgba(255,59,48,0.4);color:var(--red);margin-top:8px;font-family:var(--font-body);font-size:16px;font-weight:600;" onclick="handleLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+
+  </div><!-- /app-content -->
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="showView('home')">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" id="nav-send" onclick="showView('send')">
+      <i class="fa-solid fa-paper-plane"></i>
+      <span>Send</span>
+    </button>
+    <button class="nav-item" id="nav-routes" onclick="showView('routes')">
+      <i class="fa-solid fa-taxi"></i>
+      <span>Routes</span>
+    </button>
+    <button class="nav-item" id="nav-history" onclick="showView('history')">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>History</span>
+    </button>
+    <button class="nav-item" id="nav-settings" onclick="showView('settings')">
+      <i class="fa-solid fa-gear"></i>
+      <span>Settings</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PIN MODAL
+═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="pin-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Confirm Payment</div>
+    <div class="modal-subtitle" id="pin-modal-subtitle">Enter your 4-digit PIN to confirm</div>
+    <div class="payment-summary-card" id="pin-summary">
+      <div class="psum-row"><span class="label">To</span><span class="val" id="pin-to">–</span></div>
+      <div class="psum-row psum-total"><span class="label">Amount</span><span class="val" id="pin-amount">R0</span></div>
+    </div>
+    <div class="pin-dots" id="pin-dots">
+      <div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div>
+      <div class="pin-dot" id="pd3"></div>
+      <div class="pin-dot" id="pd4"></div>
+    </div>
+    <div class="pin-keypad">
+      <div class="pin-key" onclick="pinPress('1')">1</div>
+      <div class="pin-key" onclick="pinPress('2')">2</div>
+      <div class="pin-key" onclick="pinPress('3')">3</div>
+      <div class="pin-key" onclick="pinPress('4')">4</div>
+      <div class="pin-key" onclick="pinPress('5')">5</div>
+      <div class="pin-key" onclick="pinPress('6')">6</div>
+      <div class="pin-key" onclick="pinPress('7')">7</div>
+      <div class="pin-key" onclick="pinPress('8')">8</div>
+      <div class="pin-key" onclick="pinPress('9')">9</div>
+      <div class="pin-key del" onclick="pinDelete()">⌫</div>
+      <div class="pin-key" onclick="pinPress('0')">0</div>
+      <div class="pin-key confirm" onclick="pinConfirm()">✓</div>
+    </div>
+    <button class="btn-ghost" style="width:100%;margin-top:16px;justify-content:center;" onclick="closePinModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT ENGINE
+═══════════════════════════════════════════════ -->
+<script>
+// ───────────────────────────────────────────
+// STATE
+// ───────────────────────────────────────────
+let appState = {
+  currentUser: null,
+  users: [],
+  transactions: [],
+  selectedRole: 'customer',
+  selectedTopup: 'payfast',
+  selectedChipAmount: 50,
+  keypadAmount: '0',
+  targetMerchant: null,
+  pendingPayment: null,
+  pinBuffer: '',
+  pinCallback: null,
+  passCount: 1,
+  selectedRoute: null,
+  pendingTxQueue: [],
+  isOnline: navigator.onLine,
+  languages: {
+    en: { send:'Send', pay:'Pay', balance:'Wallet Balance', success:'Payment Successful!', fail:'Payment Failed', confirm:'Confirm Payment' },
+    zu: { send:'Thumela', pay:'Khokha', balance:'Imali yesikhwama', success:'Inkokhelo Iphumelele!', fail:'Inkokhelo Yehlulekile', confirm:'Qinisekisa Inkokhelo' },
+    xh: { send:'Thumela', pay:'Hlawula', balance:'Ibhalansi yeWoleti', success:'Intlawulo Iphumelele!', fail:'Intlawulo Ayiphumelelanga', confirm:'Qinisekisa Intlawulo' },
+    af: { send:'Stuur', pay:'Betaal', balance:'Beursie Saldo', success:'Betaling Suksesvol!', fail:'Betaling Misluk', confirm:'Bevestig Betaling' },
+    st: { send:'Romela', pay:'Lefa', balance:'Tefo ea Letlole', success:'Tefo e Atlehetse!', fail:'Tefo e Hlólehilé', confirm:'Tiisa Tefo' },
+    tn: { send:'Romela', pay:'Duela', balance:'Selekanyo sa Letlole', success:'Tefo e Atlegile!', fail:'Tefo e Hlaetswe', confirm:'Tiisa Tefo' },
+    ts: { send:'Rhumela', pay:'Hakela', balance:'Xincuneto xa Xipfungo', success:'Nkovelo yi Atlegile!', fail:'Nkovelo a yi Atleganga', confirm:'Gina Nkovelo' },
+    ve: { send:'Ruma', pay:'Bhadala', balance:'Pfura ya Sika', success:'Tifo yo Ḓivhazwa!', fail:'Tifo a yo Ḓivhazwi', confirm:'Khwinisa Tifo' },
+    nr: { send:'Thumela', pay:'Khokha', balance:'Ibhalansi yeWolidi', success:'Inkokhelo Ephumelele!', fail:'Inkokhelo Yehlulekile', confirm:'Qinisekisa' }
+  },
+  currentLang: 'en'
+};
+
+const ROUTES = [
+  { id:1, from:'QwaQwa', to:'Bethlehem', fare:40, distance:'80km', duration:'1h 20m' },
+  { id:2, from:'Phuthaditjhaba', to:'Harrismith', fare:25, distance:'45km', duration:'45m' },
+  { id:3, from:'QwaQwa', to:'Phuthaditjhaba', fare:15, distance:'18km', duration:'25m' },
+  { id:4, from:'Soweto', to:'Johannesburg CBD', fare:20, distance:'25km', duration:'40m' },
+  { id:5, from:'Khayelitsha', to:'Cape Town CBD', fare:18, distance:'30km', duration:'50m' },
+  { id:6, from:'Umlazi', to:'Durban CBD', fare:22, distance:'20km', duration:'35m' },
+  { id:7, from:'Soshanguve', to:'Pretoria CBD', fare:16, distance:'22km', duration:'30m' },
+  { id:8, from:'Mdantsane', to:'East London CBD', fare:14, distance:'18km', duration:'28m' },
+];
+
+// ───────────────────────────────────────────
+// STORAGE
+// ───────────────────────────────────────────
+function saveState() {
+  try {
+    localStorage.setItem('k2k_users', JSON.stringify(appState.users));
+    localStorage.setItem('k2k_transactions', JSON.stringify(appState.transactions));
+    if(appState.currentUser) {
+      localStorage.setItem('k2k_session', JSON.stringify(appState.currentUser));
+    }
+  } catch(e) {}
+}
+function loadState() {
+  try {
+    const u = localStorage.getItem('k2k_users');
+    const t = localStorage.getItem('k2k_transactions');
+    const s = localStorage.getItem('k2k_session');
+    if(u) appState.users = JSON.parse(u);
+    if(t) appState.transactions = JSON.parse(t);
+    if(s) {
+      appState.currentUser = JSON.parse(s);
+      // refresh from users array
+      const fresh = appState.users.find(x => x.id === appState.currentUser.id);
+      if(fresh) appState.currentUser = fresh;
+    }
+  } catch(e) {}
+}
+
+// ───────────────────────────────────────────
+// PAGE / VIEW NAVIGATION
+// ───────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+}
+function showAuthTab(tab) {
+  document.getElementById('form-login').style.display = tab==='login' ? 'block' : 'none';
+  document.getElementById('form-register').style.display = tab==='register' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', tab==='login');
+  document.getElementById('tab-register').classList.toggle('active', tab==='register');
+  document.getElementById('auth-error').style.display = 'none';
+}
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const nav = document.getElementById('nav-'+name);
+  if(nav) nav.classList.add('active');
+  // special nav mappings
+  if(name==='send') document.getElementById('nav-send').classList.add('active');
+  if(name==='merchant' || name==='driver') document.getElementById('nav-routes').classList.add('active');
+  if(name==='topup') document.getElementById('nav-home').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ───────────────────────────────────────────
+// AUTH
+// ───────────────────────────────────────────
+function selectRole(role) {
+  appState.selectedRole = role;
+  document.querySelectorAll('.role-option').forEach(el => {
+    el.classList.toggle('selected', el.dataset.role === role);
+  });
+  document.getElementById('merchant-biz').style.display = role==='merchant' ? 'block' : 'none';
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById('auth-error');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function handleRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const idNum = document.getElementById('reg-id').value.trim();
+  const pass = document.getElementById('reg-password').value;
+  const pin = document.getElementById('reg-pin').value.trim();
+  const role = appState.selectedRole;
+
+  if(!name || !phone || !email || !pass || !pin) return showAuthError('Please fill in all required fields.');
+  if(pass.length < 8) return showAuthError('Password must be at least 8 characters.');
+  if(pin.length !== 4 || !/^\d{4}$/.test(pin)) return showAuthError('PIN must be exactly 4 digits.');
+  if(idNum.length !== 13 && idNum.length > 0) return showAuthError('SA ID Number must be 13 digits.');
+  if(appState.users.find(u => u.email === email)) return showAuthError('Email already registered.');
+
+  // Input sanitization (basic)
+  const sanitize = s => s.replace(/[<>\"']/g, '');
+
+  const merchantId = 'K2K-' + Math.floor(10000 + Math.random()*90000);
+  const bizName = sanitize(document.getElementById('reg-biz')?.value || name + "'s Business");
+
+  const user = {
+    id: Date.now().toString(),
+    name: sanitize(name),
+    phone: sanitize(phone),
+    email: sanitize(email),
+    idNumber: sanitize(idNum),
+    passwordHash: btoa(pass), // simplified hash
+    pin: pin,
+    role: role,
+    wallet: 0.00,
+    merchantId: merchantId,
+    businessName: bizName,
+    createdAt: new Date().toISOString()
+  };
+
+  // Seed starter balance for demo
+  if(role === 'customer') user.wallet = 0;
+  if(role === 'merchant') user.wallet = 0;
+  if(role === 'driver') user.wallet = 0;
+
+  appState.users.push(user);
+  appState.currentUser = user;
+  saveState();
+  launchApp();
+}
+
+function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-password').value;
+  if(!email || !pass) return showAuthError('Please enter your email and password.');
+  const user = appState.users.find(u => u.email === email && u.passwordHash === btoa(pass));
+  if(!user) return showAuthError('Invalid email or password. Please try again.');
+  appState.currentUser = user;
+  saveState();
+  launchApp();
+}
+
+function handleLogout() {
+  appState.currentUser = null;
+  localStorage.removeItem('k2k_session');
+  showPage('splash');
+}
+
+// ───────────────────────────────────────────
+// LAUNCH APP
+// ───────────────────────────────────────────
+function launchApp() {
+  const user = appState.currentUser;
+  if(!user) return showPage('auth');
+
+  // Update UI for role
+  const initials = user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('user-avatar').textContent = initials;
+  document.getElementById('settings-avatar').textContent = initials;
+  document.getElementById('settings-name').textContent = user.name;
+  document.getElementById('settings-email').textContent = user.email;
+  document.getElementById('home-greeting').textContent = user.name.split(' ')[0] + ' 👋';
+  document.getElementById('settings-role-badge').textContent = user.role.charAt(0).toUpperCase()+user.role.slice(1);
+
+  // Adjust nav for role
+  if(user.role === 'driver') {
+    document.getElementById('nav-routes').innerHTML = '<i class="fa-solid fa-qrcode"></i><span>Scan</span>';
+    document.getElementById('nav-routes').onclick = () => showView('driver');
+  } else if(user.role === 'merchant') {
+    document.getElementById('nav-routes').innerHTML = '<i class="fa-solid fa-store"></i><span>Merchant</span>';
+    document.getElementById('nav-routes').onclick = () => showView('merchant');
+  } else {
+    document.getElementById('nav-routes').innerHTML = '<i class="fa-solid fa-taxi"></i><span>Routes</span>';
+    document.getElementById('nav-routes').onclick = () => showView('routes');
+  }
+
+  // Generate merchant QR
+  generateMerchantQR();
+  renderRoutes();
+  refreshHomeData();
+  checkOffline();
+
+  showPage('app');
+  showView('home');
+}
+
+// ───────────────────────────────────────────
+// HOME DATA
+// ───────────────────────────────────────────
+function refreshHomeData() {
+  const user = appState.currentUser;
+  if(!user) return;
+  const fresh = appState.users.find(u => u.id === user.id);
+  if(fresh) { appState.currentUser = fresh; }
+
+  const bal = appState.currentUser.wallet;
+  document.getElementById('balance-display').textContent = bal.toFixed(2);
+  const pct = Math.min((bal/5000)*100, 100);
+  document.getElementById('balance-bar').style.width = pct+'%';
+
+  // Filter this user's transactions
+  const myTxns = appState.transactions.filter(t =>
+    t.senderId === appState.currentUser.id || t.receiverId === appState.currentUser.id
+  );
+
+  const today = new Date().toDateString();
+  const thisMonth = new Date().getMonth();
+
+  let todaySent = 0, monthTotal = 0, totalReceived = 0;
+  myTxns.forEach(t => {
+    const txDate = new Date(t.timestamp);
+    const isSender = t.senderId === appState.currentUser.id;
+    if(isSender && txDate.toDateString() === today) todaySent += t.amount;
+    if(txDate.getMonth() === thisMonth) {
+      if(isSender) monthTotal += t.amount;
+      else totalReceived += t.amount;
+    }
+  });
+
+  document.getElementById('today-spent').textContent = 'R' + todaySent.toFixed(0);
+  document.getElementById('month-total').textContent = 'R' + monthTotal.toFixed(0);
+  document.getElementById('total-txns').textContent = myTxns.length;
+  document.getElementById('stat-sent').textContent = 'R' + todaySent.toFixed(0);
+  document.getElementById('stat-received').textContent = 'R' + totalReceived.toFixed(0);
+
+  // Recent transactions (last 5)
+  renderTxList('tx-list-home', myTxns.slice(-5).reverse(), 'tx-empty');
+  renderTxList('tx-list-full', myTxns.slice().reverse(), null);
+
+  // Merchant data
+  const merchantReceived = appState.transactions.filter(t => t.receiverId === appState.currentUser.id && t.type !== 'topup');
+  let earnings = 0;
+  merchantReceived.forEach(t => earnings += t.amount);
+  document.getElementById('merchant-earnings').textContent = earnings.toFixed(2);
+  document.getElementById('merchant-txn-count').textContent = merchantReceived.length;
+  document.getElementById('merchant-pay-id').textContent = appState.currentUser.merchantId;
+  renderMerchantPayments(merchantReceived);
+}
+
+function renderTxList(containerId, txns, emptyId) {
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  if(txns.length === 0) {
+    el.innerHTML = emptyId ? `<div class="empty-state" id="${emptyId}"><i class="fa-solid fa-receipt"></i><p>No transactions yet</p></div>` : '<div class="empty-state"><i class="fa-solid fa-receipt"></i><p>No transactions yet</p></div>';
+    return;
+  }
+  el.innerHTML = txns.map(t => {
+    const isSend = t.senderId === appState.currentUser.id;
+    const isTopup = t.type === 'topup';
+    const iconClass = isTopup ? 'added' : (isSend ? 'sent' : 'received');
+    const iconI = isTopup ? 'fa-plus' : (isSend ? 'fa-arrow-up-right' : 'fa-arrow-down-left');
+    const amtClass = isTopup ? 'credit' : (isSend ? 'debit' : 'credit');
+    const amtSign = isTopup ? '+' : (isSend ? '−' : '+');
+    const otherUser = isSend
+      ? appState.users.find(u => u.id === t.receiverId)
+      : appState.users.find(u => u.id === t.senderId);
+    const name = isTopup ? 'Funds Added' : (otherUser ? otherUser.name : 'Unknown');
+    const desc = t.note || t.type || (isSend ? 'Payment sent' : 'Payment received');
+    const time = new Date(t.timestamp).toLocaleString('en-ZA', { dateStyle:'short', timeStyle:'short' });
+    return `<div class="tx-item">
+      <div class="tx-icon ${iconClass}"><i class="fa-solid ${iconI}"></i></div>
+      <div class="tx-info">
+        <div class="tx-name">${name}</div>
+        <div class="tx-desc">${desc}</div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount ${amtClass}">${amtSign}R${t.amount.toFixed(2)}</div>
+        <div class="tx-time">${time}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderMerchantPayments(payments) {
+  const el = document.getElementById('merchant-payments-list');
+  if(!el) return;
+  if(payments.length === 0) {
+    el.innerHTML = '<div class="empty-state"><i class="fa-solid fa-store"></i><p>No payments received yet</p></div>';
+    return;
+  }
+  el.innerHTML = payments.slice().reverse().map(t => {
+    const sender = appState.users.find(u => u.id === t.senderId);
+    const time = new Date(t.timestamp).toLocaleString('en-ZA', { dateStyle:'short', timeStyle:'short' });
+    return `<div class="tx-item">
+      <div class="tx-icon received"><i class="fa-solid fa-arrow-down-left"></i></div>
+      <div class="tx-info">
+        <div class="tx-name">${sender ? sender.name : 'Customer'}</div>
+        <div class="tx-desc">${t.note || 'Payment'} · Ref: ${t.ref}</div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount credit">+R${t.amount.toFixed(2)}</div>
+        <div class="tx-time">${time}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ───────────────────────────────────────────
+// SEND MONEY
+// ───────────────────────────────────────────
+function keyPress(v) {
+  if(appState.keypadAmount === '0') appState.keypadAmount = v;
+  else if(appState.keypadAmount.length < 8) appState.keypadAmount += v;
+  updateKeypadDisplay();
+}
+function keyDelete() {
+  if(appState.keypadAmount.length > 1) appState.keypadAmount = appState.keypadAmount.slice(0,-1);
+  else appState.keypadAmount = '0';
+  updateKeypadDisplay();
+}
+function updateKeypadDisplay() {
+  document.getElementById('keypad-amount-display').textContent = appState.keypadAmount;
+}
+
+function lookupMerchant() {
+  const input = document.getElementById('merchant-id-input').value.trim();
+  if(!input) return;
+  const found = appState.users.find(u =>
+    u.merchantId === input.toUpperCase() ||
+    u.phone.replace(/\s/g,'') === input.replace(/\s/g,'') ||
+    u.email === input
+  );
+  const card = document.getElementById('merchant-found-card');
+  if(found && found.id !== appState.currentUser.id) {
+    appState.targetMerchant = found;
+    const initials = found.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('merchant-avatar').textContent = initials;
+    document.getElementById('merchant-name-display').textContent = found.name;
+    document.getElementById('merchant-type-display').textContent = found.role.charAt(0).toUpperCase()+found.role.slice(1);
+    card.classList.add('show');
+  } else {
+    card.classList.remove('show');
+    appState.targetMerchant = null;
+    alert('Merchant not found. Check the ID and try again.');
+  }
+}
+
+function initiateSend() {
+  const amount = parseFloat(appState.keypadAmount);
+  if(!appState.targetMerchant) return alert('Please find a merchant first.');
+  if(isNaN(amount) || amount <= 0) return alert('Enter a valid amount.');
+  if(amount > appState.currentUser.wallet) {
+    showSendResult('fail', 'Insufficient balance. Add funds to your wallet first.');
+    return;
+  }
+
+  // Fraud detection
+  if(checkFraud(amount)) {
+    document.getElementById('fraud-alert').classList.add('show');
+    document.getElementById('fraud-msg').textContent = `Large transaction of R${amount} flagged. Proceeding with PIN confirmation.`;
+  }
+
+  appState.pendingPayment = {
+    amount: amount,
+    to: appState.targetMerchant,
+    note: document.getElementById('send-note').value.trim() || 'Payment'
+  };
+
+  // Show PIN modal
+  document.getElementById('pin-to').textContent = appState.targetMerchant.name;
+  document.getElementById('pin-amount').textContent = 'R' + amount.toFixed(2);
+  appState.pinCallback = executeSend;
+  openPinModal('send');
+}
+
+function executeSend() {
+  const payment = appState.pendingPayment;
+  const ref = 'K2K-' + Math.floor(10000 + Math.random()*90000);
+
+  // Deduct sender
+  const senderIdx = appState.users.findIndex(u => u.id === appState.currentUser.id);
+  if(senderIdx < 0 || appState.users[senderIdx].wallet < payment.amount) {
+    showSendResult('fail', 'Insufficient balance.');
+    return;
+  }
+  appState.users[senderIdx].wallet = +(appState.users[senderIdx].wallet - payment.amount).toFixed(2);
+
+  // Credit receiver
+  const rcvIdx = appState.users.findIndex(u => u.id === payment.to.id);
+  if(rcvIdx >= 0) appState.users[rcvIdx].wallet = +(appState.users[rcvIdx].wallet + payment.amount).toFixed(2);
+
+  // Record transaction
+  const tx = {
+    id: Date.now().toString(),
+    ref: ref,
+    senderId: appState.currentUser.id,
+    receiverId: payment.to.id,
+    amount: payment.amount,
+    note: payment.note,
+    status: 'success',
+    type: 'payment',
+    timestamp: new Date().toISOString()
+  };
+  appState.transactions.push(tx);
+  appState.currentUser = appState.users[senderIdx];
+  saveState();
+  refreshHomeData();
+
+  document.getElementById('success-ref').textContent = ref;
+  document.getElementById('success-subtitle').textContent = `R${payment.amount.toFixed(2)} sent to ${payment.to.name}`;
+  showSendResult('success');
+  addNotification(`Payment of R${payment.amount.toFixed(2)} sent to ${payment.to.name}`);
+}
+
+function showSendResult(type, msg='') {
+  document.getElementById('send-form-step').style.display = 'none';
+  if(type === 'success') {
+    document.getElementById('send-success').classList.add('show');
+    document.getElementById('send-fail').classList.remove('show');
+  } else {
+    document.getElementById('send-fail').classList.add('show');
+    document.getElementById('send-success').classList.remove('show');
+    document.getElementById('fail-reason').textContent = msg;
+  }
+}
+
+function resetSend() {
+  appState.keypadAmount = '0';
+  appState.targetMerchant = null;
+  appState.pendingPayment = null;
+  document.getElementById('merchant-id-input').value = '';
+  document.getElementById('send-note').value = '';
+  document.getElementById('merchant-found-card').classList.remove('show');
+  updateKeypadDisplay();
+  document.getElementById('send-form-step').style.display = 'block';
+  document.getElementById('send-success').classList.remove('show');
+  document.getElementById('send-fail').classList.remove('show');
+}
+
+// ───────────────────────────────────────────
+// TOP UP / ADD FUNDS
+// ───────────────────────────────────────────
+function selectTopup(method) {
+  appState.selectedTopup = method;
+  ['payfast','ozow','ott','flutter'].forEach(m => {
+    document.getElementById('topup-'+m)?.classList.toggle('selected', m===method);
+  });
+  document.getElementById('ott-section').style.display = method==='ott' ? 'block' : 'none';
+}
+
+function selectChip(el, amt) {
+  document.querySelectorAll('.amount-chips .chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  appState.selectedChipAmount = parseInt(amt);
+  document.getElementById('topup-amount').value = amt;
+}
+
+function processTopup() {
+  const amount = parseFloat(document.getElementById('topup-amount').value);
+  if(isNaN(amount) || amount < 10) return alert('Minimum top-up amount is R10.');
+  if(amount > 50000) return alert('Maximum single top-up is R50,000.');
+
+  if(appState.selectedTopup === 'ott') {
+    const code = document.getElementById('ott-code').value.trim();
+    if(!code || code.length < 16) return alert('Please enter a valid 16-digit OTT voucher code.');
+  }
+
+  // Simulate payment processing
+  const btn = document.querySelector('#view-topup .btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;display:inline-block;margin:0 8px 0 0;vertical-align:middle;"></div> Processing...';
+
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-plus-circle"></i> Add Funds Now';
+
+    // Credit wallet
+    const idx = appState.users.findIndex(u => u.id === appState.currentUser.id);
+    appState.users[idx].wallet = +(appState.users[idx].wallet + amount).toFixed(2);
+    appState.currentUser = appState.users[idx];
+
+    const tx = {
+      id: Date.now().toString(),
+      ref: 'TOP-' + Math.floor(10000 + Math.random()*90000),
+      senderId: appState.currentUser.id,
+      receiverId: appState.currentUser.id,
+      amount: amount,
+      note: `Funds added via ${appState.selectedTopup}`,
+      status: 'success',
+      type: 'topup',
+      timestamp: new Date().toISOString()
+    };
+    appState.transactions.push(tx);
+    saveState();
+    refreshHomeData();
+
+    document.getElementById('topup-success-msg').textContent = `R${amount.toFixed(2)} added to your wallet.`;
+    document.getElementById('topup-new-balance').textContent = 'R' + appState.currentUser.wallet.toFixed(2);
+    document.getElementById('topup-success').classList.add('show');
+    addNotification(`R${amount.toFixed(2)} added to your wallet`);
+  }, 1800);
+}
+
+function closeTopupSuccess() {
+  document.getElementById('topup-success').classList.remove('show');
+  showView('home');
+}
+
+// ───────────────────────────────────────────
+// ROUTES & TAXI PAYMENT
+// ───────────────────────────────────────────
+function renderRoutes() {
+  const el = document.getElementById('routes-list');
+  el.innerHTML = ROUTES.map(r => `
+    <div class="route-card" onclick="selectRoute(${r.id})">
+      <div class="route-header">
+        <div class="route-name">${r.from} → ${r.to}</div>
+        <div class="route-badge">R${r.fare}</div>
+      </div>
+      <div class="route-meta">
+        <span><i class="fa-solid fa-road" style="color:var(--gold)"></i> ${r.distance}</span>
+        <span><i class="fa-solid fa-clock" style="color:var(--gray)"></i> ${r.duration}</span>
+      </div>
+      <div class="route-map-preview">
+        <div class="route-dots">
+          <div class="route-dot"></div>
+          <div class="route-line"></div>
+          <span style="font-size:18px;">🚕</span>
+          <div class="route-line"></div>
+          <div class="route-dot end"></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectRoute(id) {
+  appState.selectedRoute = ROUTES.find(r => r.id === id);
+  appState.passCount = 1;
+  if(!appState.selectedRoute) return;
+  document.getElementById('routes-list').style.display = 'none';
+  document.getElementById('route-pay-section').style.display = 'block';
+  document.getElementById('taxi-qr-result').style.display = 'none';
+  document.getElementById('selected-route-title').textContent = `${appState.selectedRoute.from} → ${appState.selectedRoute.to}`;
+  document.getElementById('rpay-route').textContent = `${appState.selectedRoute.from} → ${appState.selectedRoute.to}`;
+  document.getElementById('rpay-fare').textContent = `R${appState.selectedRoute.fare}`;
+  updatePassCount();
+}
+
+function changePass(delta) {
+  appState.passCount = Math.max(1, Math.min(10, appState.passCount + delta));
+  updatePassCount();
+}
+
+function updatePassCount() {
+  const r = appState.selectedRoute;
+  const total = r.fare * appState.passCount;
+  document.getElementById('pass-count').textContent = appState.passCount;
+  document.getElementById('psum-route').textContent = `${r.from} → ${r.to}`;
+  document.getElementById('psum-pass').textContent = appState.passCount;
+  document.getElementById('psum-unit').textContent = `R${r.fare}`;
+  document.getElementById('psum-total').textContent = `R${total.toFixed(2)}`;
+}
+
+function payTaxiRoute() {
+  const r = appState.selectedRoute;
+  const total = r.fare * appState.passCount;
+  if(total > appState.currentUser.wallet) {
+    alert(`Insufficient balance. You need R${total.toFixed(2)} but have R${appState.currentUser.wallet.toFixed(2)}.`);
+    return;
+  }
+  appState.pendingPayment = {
+    amount: total,
+    to: { name: `${r.from} → ${r.to} Taxi`, id: 'taxi-system' },
+    note: `Taxi fare: ${r.from} → ${r.to} × ${appState.passCount}`
+  };
+  document.getElementById('pin-to').textContent = `${r.from} → ${r.to} Taxi`;
+  document.getElementById('pin-amount').textContent = 'R' + total.toFixed(2);
+  appState.pinCallback = executeTaxiPayment;
+  openPinModal('taxi');
+}
+
+function executeTaxiPayment() {
+  const payment = appState.pendingPayment;
+  const ref = 'K2K-' + Math.floor(10000 + Math.random()*90000);
+
+  const idx = appState.users.findIndex(u => u.id === appState.currentUser.id);
+  appState.users[idx].wallet = +(appState.users[idx].wallet - payment.amount).toFixed(2);
+  appState.currentUser = appState.users[idx];
+
+  const tx = {
+    id: Date.now().toString(),
+    ref: ref,
+    senderId: appState.currentUser.id,
+    receiverId: 'taxi-system',
+    amount: payment.amount,
+    note: payment.note,
+    status: 'success',
+    type: 'taxi',
+    timestamp: new Date().toISOString()
+  };
+  appState.transactions.push(tx);
+  saveState();
+  refreshHomeData();
+
+  // Generate QR
+  const qrContainer = document.getElementById('route-qr-container');
+  qrContainer.innerHTML = '';
+  const qrData = JSON.stringify({ ref, route: payment.note, amount: payment.amount, user: appState.currentUser.name, valid: true });
+  if(typeof QRCode !== 'undefined') {
+    new QRCode(qrContainer, { text: qrData, width: 200, height: 200, colorDark: '#000000', colorLight: '#ffffff' });
+  } else {
+    qrContainer.innerHTML = `<img src="https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl=${encodeURIComponent(qrData)}" style="width:200px;height:200px;">`;
+  }
+  document.getElementById('route-ref').textContent = ref;
+  document.getElementById('taxi-qr-result').style.display = 'block';
+  document.querySelector('#route-pay-section > .form-group')?.style && (document.querySelector('#route-pay-section > .form-group').style.display='none');
+  document.querySelector('#route-pay-section .payment-summary-card')?.style && (document.querySelector('#route-pay-section .payment-summary-card').style.display='none');
+  document.querySelector('#route-pay-section .btn-submit')?.style && (document.querySelector('#route-pay-section .btn-submit').style.display='none');
+  addNotification(`Taxi paid: ${payment.note} · Ref: ${ref}`);
+}
+
+function resetRoutes() {
+  appState.selectedRoute = null;
+  document.getElementById('route-pay-section').style.display = 'none';
+  document.getElementById('routes-list').style.display = 'block';
+  document.getElementById('taxi-qr-result').style.display = 'none';
+  document.querySelectorAll('#route-pay-section .form-group, #route-pay-section .payment-summary-card, #route-pay-section .btn-submit').forEach(el => el.style.display='');
+}
+
+// ───────────────────────────────────────────
+// MERCHANT QR
+// ───────────────────────────────────────────
+function generateMerchantQR() {
+  const el = document.getElementById('merchant-qr');
+  if(!el) return;
+  el.innerHTML = '';
+  const qrData = JSON.stringify({ merchantId: appState.currentUser.merchantId, name: appState.currentUser.name, type: appState.currentUser.role });
+  if(typeof QRCode !== 'undefined') {
+    new QRCode(el, { text: qrData, width: 180, height: 180, colorDark: '#000000', colorLight: '#ffffff' });
+  } else {
+    el.innerHTML = `<img src="https://chart.googleapis.com/chart?cht=qr&chs=180x180&chl=${encodeURIComponent(qrData)}" style="width:180px;height:180px;">`;
+  }
+}
+
+function copyMerchantId() {
+  navigator.clipboard?.writeText(appState.currentUser.merchantId);
+  alert('Payment ID copied to clipboard: ' + appState.currentUser.merchantId);
+}
+
+// ───────────────────────────────────────────
+// DRIVER VERIFICATION
+// ───────────────────────────────────────────
+function verifyPayment() {
+  const ref = document.getElementById('driver-ref-input').value.trim().toUpperCase();
+  if(!ref) return;
+  const tx = appState.transactions.find(t => t.ref === ref && t.status === 'success');
+  const resultEl = document.getElementById('driver-result');
+  if(tx) {
+    const sender = appState.users.find(u => u.id === tx.senderId);
+    const time = new Date(tx.timestamp).toLocaleString('en-ZA');
+    resultEl.innerHTML = `
+      <div style="background:rgba(0,200,83,0.08);border:1px solid rgba(0,200,83,0.3);border-radius:14px;padding:20px;text-align:center;">
+        <div style="font-size:48px;margin-bottom:8px;">✅</div>
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--green);margin-bottom:4px;">PAID</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px;">${sender ? sender.name : 'Passenger'}</div>
+        <div style="font-size:13px;color:var(--gray);">${tx.note}</div>
+        <div style="font-family:var(--font-display);font-size:20px;color:var(--gold);margin:8px 0;">R${tx.amount.toFixed(2)}</div>
+        <div style="font-size:12px;color:var(--gray);">${time}</div>
+      </div>`;
+    // Add to driver trips
+    addDriverTrip(tx, sender);
+  } else {
+    resultEl.innerHTML = `
+      <div style="background:rgba(255,59,48,0.08);border:1px solid rgba(255,59,48,0.3);border-radius:14px;padding:20px;text-align:center;">
+        <div style="font-size:48px;margin-bottom:8px;">❌</div>
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--red);">INVALID</div>
+        <div style="font-size:14px;color:var(--gray);margin-top:8px;">No payment found for reference: ${ref}</div>
+      </div>`;
+  }
+  resultEl.style.display = 'block';
+}
+
+function addDriverTrip(tx, sender) {
+  const list = document.getElementById('driver-trips-list');
+  const name = sender ? sender.name : 'Passenger';
+  const time = new Date(tx.timestamp).toLocaleString('en-ZA', { timeStyle:'short' });
+  const newItem = document.createElement('div');
+  newItem.className = 'tx-item';
+  newItem.innerHTML = `
+    <div class="tx-icon received"><i class="fa-solid fa-check"></i></div>
+    <div class="tx-info">
+      <div class="tx-name">${name}</div>
+      <div class="tx-desc">${tx.note} · ${tx.ref}</div>
+    </div>
+    <div class="tx-right">
+      <div class="tx-amount credit">R${tx.amount.toFixed(2)}</div>
+      <div class="tx-time">${time}</div>
+    </div>`;
+  list.innerHTML === list.innerHTML && list.querySelector('.empty-state') && (list.innerHTML = '');
+  list.prepend(newItem);
+}
+
+function openDriverScan() {
+  alert('Camera scanning would use device camera in native app.\nFor demo: enter the reference number manually below.');
+}
+
+// ───────────────────────────────────────────
+// HISTORY FILTER
+// ───────────────────────────────────────────
+function filterHistory(type, el) {
+  document.querySelectorAll('#view-history .chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const myTxns = appState.transactions.filter(t =>
+    t.senderId === appState.currentUser.id || t.receiverId === appState.currentUser.id
+  );
+  let filtered = myTxns;
+  if(type === 'sent') filtered = myTxns.filter(t => t.senderId === appState.currentUser.id && t.type !== 'topup');
+  if(type === 'received') filtered = myTxns.filter(t => t.receiverId === appState.currentUser.id && t.type !== 'topup');
+  if(type === 'added') filtered = myTxns.filter(t => t.type === 'topup');
+  renderTxList('tx-list-full', filtered.slice().reverse(), null);
+}
+
+// ───────────────────────────────────────────
+// PIN MODAL
+// ───────────────────────────────────────────
+function openPinModal(context) {
+  appState.pinBuffer = '';
+  updatePinDots();
+  document.getElementById('pin-modal').classList.add('show');
+}
+function closePinModal() {
+  document.getElementById('pin-modal').classList.remove('show');
+  appState.pinBuffer = '';
+  appState.pinCallback = null;
+}
+function pinPress(d) {
+  if(appState.pinBuffer.length < 4) {
+    appState.pinBuffer += d;
+    updatePinDots();
+    if(appState.pinBuffer.length === 4) setTimeout(pinConfirm, 300);
+  }
+}
+function pinDelete() {
+  appState.pinBuffer = appState.pinBuffer.slice(0,-1);
+  updatePinDots();
+}
+function updatePinDots() {
+  for(let i=1;i<=4;i++) {
+    document.getElementById('pd'+i)?.classList.toggle('filled', i <= appState.pinBuffer.length);
+  }
+}
+function pinConfirm() {
+  if(appState.pinBuffer.length < 4) return;
+  const entered = appState.pinBuffer;
+  const correct = appState.currentUser.pin;
+  closePinModal();
+  if(entered === correct) {
+    if(appState.pinCallback) appState.pinCallback();
+  } else {
+    alert('Incorrect PIN. Payment cancelled.');
+  }
+}
+
+// ───────────────────────────────────────────
+// FRAUD DETECTION (AI Logic)
+// ───────────────────────────────────────────
+function checkFraud(amount) {
+  const now = Date.now();
+  const recentTxns = appState.transactions.filter(t =>
+    t.senderId === appState.currentUser.id &&
+    (now - new Date(t.timestamp).getTime()) < 5 * 60 * 1000
+  );
+  // Flag: large amount (>R1000) or more than 3 txns in 5 mins
+  if(amount > 1000) return true;
+  if(recentTxns.length >= 3) return true;
+  // Flag: unusual velocity (sending same amount twice quickly)
+  const sameAmt = recentTxns.filter(t => t.amount === amount);
+  if(sameAmt.length >= 2) return true;
+  return false;
+}
+
+// ───────────────────────────────────────────
+// OFFLINE / SYNC
+// ───────────────────────────────────────────
+function checkOffline() {
+  const isOnline = navigator.onLine;
+  document.getElementById('offline-banner')?.classList.toggle('show', !isOnline);
+  document.getElementById('online-badge')?.textContent;
+  if(!isOnline) {
+    document.getElementById('online-badge').textContent = '● Offline';
+    document.getElementById('online-badge').className = 'badge badge-warning';
+  } else {
+    syncPending();
+  }
+}
+
+function syncPending() {
+  if(appState.pendingTxQueue.length > 0) {
+    appState.pendingTxQueue.forEach(tx => {
+      appState.transactions.push({...tx, status:'synced'});
+    });
+    appState.pendingTxQueue = [];
+    saveState();
+    refreshHomeData();
+    addNotification(`${appState.pendingTxQueue.length} pending transactions synced.`);
+  }
+}
+
+window.addEventListener('online', () => {
+  checkOffline();
+  document.getElementById('online-badge').textContent = '● Online';
+  document.getElementById('online-badge').className = 'badge badge-success';
+});
+window.addEventListener('offline', () => {
+  checkOffline();
+});
+
+// ───────────────────────────────────────────
+// NOTIFICATIONS
+// ───────────────────────────────────────────
+let notifications = [];
+function addNotification(msg) {
+  notifications.unshift({ msg, time: new Date().toLocaleTimeString() });
+  document.getElementById('notif-dot').style.display = 'block';
+}
+function showNotifications() {
+  if(notifications.length === 0) { alert('No new notifications.'); return; }
+  const msgs = notifications.slice(0,5).map(n => `• ${n.msg} (${n.time})`).join('\n');
+  alert('Notifications:\n\n' + msgs);
+  notifications = [];
+  document.getElementById('notif-dot').style.display = 'none';
+}
+
+// ───────────────────────────────────────────
+// LANGUAGE
+// ───────────────────────────────────────────
+function setLang(lang) {
+  appState.currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const t = appState.languages[lang];
+  // Update key labels
+  document.getElementById('section-title-send')?.textContent && (document.getElementById('section-title-send').textContent = t.send);
+}
+
+// ───────────────────────────────────────────
+// SETTINGS
+// ───────────────────────────────────────────
+function showChangePin() {
+  const newPin = prompt('Enter new 4-digit PIN:');
+  if(newPin && /^\d{4}$/.test(newPin)) {
+    const idx = appState.users.findIndex(u => u.id === appState.currentUser.id);
+    appState.users[idx].pin = newPin;
+    appState.currentUser.pin = newPin;
+    saveState();
+    alert('PIN changed successfully!');
+  } else if(newPin) {
+    alert('Invalid PIN. Must be exactly 4 digits.');
+  }
+}
+
+// ───────────────────────────────────────────
+// INIT
+// ───────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  if(appState.currentUser) {
+    launchApp();
+  } else {
+    showPage('splash');
+  }
+  checkOffline();
+
+  // Demo users pre-seeded for testing
+  if(appState.users.length === 0) {
+    const demoUsers = [
+      { id:'demo1', name:'Sipho Dlamini', phone:'0821234567', email:'sipho@demo.com', idNumber:'9001015800083', passwordHash: btoa('password123'), pin:'1234', role:'customer', wallet:1250.00, merchantId:'K2K-11111', businessName:'', createdAt: new Date().toISOString() },
+      { id:'demo2', name:"Mama's Spaza", phone:'0831234567', email:'mama@spaza.co.za', idNumber:'7505045800089', passwordHash: btoa('password123'), pin:'5678', role:'merchant', wallet:3400.00, merchantId:'K2K-22222', businessName:"Mama's Spaza Shop", createdAt: new Date().toISOString() },
+      { id:'demo3', name:'Thabo Taxi', phone:'0841234567', email:'thabo@taxi.co.za', idNumber:'8203065800082', passwordHash: btoa('password123'), pin:'9999', role:'driver', wallet:800.00, merchantId:'K2K-33333', businessName:'', createdAt: new Date().toISOString() },
+    ];
+    appState.users = demoUsers;
+    // Some demo transactions
+    appState.transactions = [
+      { id:'t1', ref:'K2K-55001', senderId:'demo1', receiverId:'demo2', amount:45, note:'Spaza groceries', status:'success', type:'payment', timestamp: new Date(Date.now()-86400000).toISOString() },
+      { id:'t2', ref:'TOP-55002', senderId:'demo1', receiverId:'demo1', amount:200, note:'Funds added via payfast', status:'success', type:'topup', timestamp: new Date(Date.now()-172800000).toISOString() },
+      { id:'t3', ref:'K2K-55003', senderId:'demo1', receiverId:'taxi-system', amount:40, note:'Taxi fare: QwaQwa → Bethlehem × 1', status:'success', type:'taxi', timestamp: new Date(Date.now()-3600000).toISOString() },
+    ];
+    saveState();
+  }
+});
+</script>
 </body>
 </html>
